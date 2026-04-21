@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizLoanIntentionMapper">
+
+    <resultMap id="BizLoanIntentionResult" type="BizLoanIntention">
+        <id property="intentionId" column="intention_id" />
+        <result property="customerId" column="customer_id" />
+        <result property="intentionAmount" column="intention_amount" />
+        <result property="termMonths" column="term_months" />
+        <result property="purpose" column="purpose" />
+        <result property="urgency" column="urgency" />
+        <result property="stage" column="stage" />
+        <result property="remark" column="remark" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectLoanIntentionVo">
+        select intention_id, customer_id, intention_amount, term_months, purpose, urgency, stage, remark,
+               create_by, create_time, update_by, update_time
+        from biz_loan_intention
+    </sql>
+
+    <select id="selectLoanIntentionById" parameterType="Long" resultMap="BizLoanIntentionResult">
+        <include refid="selectLoanIntentionVo"/>
+        where intention_id = #{intentionId}
+    </select>
+
+    <select id="selectLoanIntentionList" parameterType="BizLoanIntention" resultMap="BizLoanIntentionResult">
+        <include refid="selectLoanIntentionVo"/>
+        <where>
+            <if test="customerId != null">and customer_id = #{customerId}</if>
+            <if test="stage != null and stage != ''">and stage = #{stage}</if>
+            <if test="urgency != null and urgency != ''">and urgency = #{urgency}</if>
+        </where>
+        order by intention_id desc
+    </select>
+
+    <insert id="insertLoanIntention" parameterType="BizLoanIntention" useGeneratedKeys="true" keyProperty="intentionId">
+        insert into biz_loan_intention
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">customer_id,</if>
+            <if test="intentionAmount != null">intention_amount,</if>
+            <if test="termMonths != null">term_months,</if>
+            <if test="purpose != null and purpose != ''">purpose,</if>
+            <if test="urgency != null and urgency != ''">urgency,</if>
+            <if test="stage != null and stage != ''">stage,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">#{customerId},</if>
+            <if test="intentionAmount != null">#{intentionAmount},</if>
+            <if test="termMonths != null">#{termMonths},</if>
+            <if test="purpose != null and purpose != ''">#{purpose},</if>
+            <if test="urgency != null and urgency != ''">#{urgency},</if>
+            <if test="stage != null and stage != ''">#{stage},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateLoanIntention" parameterType="BizLoanIntention">
+        update biz_loan_intention
+        <set>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="intentionAmount != null">intention_amount = #{intentionAmount},</if>
+            <if test="termMonths != null">term_months = #{termMonths},</if>
+            <if test="purpose != null">purpose = #{purpose},</if>
+            <if test="urgency != null">urgency = #{urgency},</if>
+            <if test="stage != null">stage = #{stage},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where intention_id = #{intentionId}
+    </update>
+
+    <delete id="deleteLoanIntentionById" parameterType="Long">
+        delete from biz_loan_intention where intention_id = #{intentionId}
+    </delete>
+
+    <delete id="deleteLoanIntentionByIds" parameterType="Long">
+        delete from biz_loan_intention where intention_id in
+        <foreach collection="array" item="intentionId" open="(" separator="," close=")">
+            #{intentionId}
+        </foreach>
+    </delete>
+
+</mapper>

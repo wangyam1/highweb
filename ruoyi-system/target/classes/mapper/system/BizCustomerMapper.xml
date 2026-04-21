@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizCustomerMapper">
+
+    <resultMap id="BizCustomerResult" type="BizCustomer">
+        <id property="customerId" column="customer_id" />
+        <result property="customerType" column="customer_type" />
+        <result property="customerName" column="customer_name" />
+        <result property="certNo" column="cert_no" />
+        <result property="mobile" column="mobile" />
+        <result property="source" column="source" />
+        <result property="ownerUserId" column="owner_user_id" />
+        <result property="ownerDeptId" column="owner_dept_id" />
+        <result property="status" column="status" />
+        <result property="inPublicPool" column="in_public_pool" />
+        <result property="remark" column="remark" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <resultMap id="BizCustomerNoteResult" type="BizCustomerNote">
+        <id property="noteId" column="note_id" />
+        <result property="customerId" column="customer_id" />
+        <result property="noteContent" column="note_content" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <resultMap id="BizCustomerTransferResult" type="BizCustomerTransfer">
+        <id property="transferId" column="transfer_id" />
+        <result property="customerId" column="customer_id" />
+        <result property="fromUserId" column="from_user_id" />
+        <result property="toUserId" column="to_user_id" />
+        <result property="fromDeptId" column="from_dept_id" />
+        <result property="toDeptId" column="to_dept_id" />
+        <result property="reason" column="reason" />
+        <result property="transferTime" column="transfer_time" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="selectCustomerVo">
+        select customer_id, customer_type, customer_name, cert_no, mobile, source, owner_user_id,
+               owner_dept_id, status, in_public_pool, remark, create_by, create_time, update_by, update_time
+        from biz_customer
+    </sql>
+
+    <select id="selectCustomerById" parameterType="Long" resultMap="BizCustomerResult">
+        <include refid="selectCustomerVo"/>
+        where customer_id = #{customerId}
+    </select>
+
+    <select id="selectCustomerList" parameterType="BizCustomer" resultMap="BizCustomerResult">
+        <include refid="selectCustomerVo"/>
+        <where>
+            <if test="customerName != null and customerName != ''">
+                and customer_name like concat('%', #{customerName}, '%')
+            </if>
+            <if test="customerType != null and customerType != ''">
+                and customer_type = #{customerType}
+            </if>
+            <if test="mobile != null and mobile != ''">
+                and mobile like concat('%', #{mobile}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="inPublicPool != null">
+                and in_public_pool = #{inPublicPool}
+            </if>
+        </where>
+        order by customer_id desc
+    </select>
+
+    <insert id="insertCustomer" parameterType="BizCustomer" useGeneratedKeys="true" keyProperty="customerId">
+        insert into biz_customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerType != null and customerType != ''">customer_type,</if>
+            <if test="customerName != null and customerName != ''">customer_name,</if>
+            <if test="certNo != null and certNo != ''">cert_no,</if>
+            <if test="mobile != null and mobile != ''">mobile,</if>
+            <if test="source != null and source != ''">source,</if>
+            <if test="ownerUserId != null">owner_user_id,</if>
+            <if test="ownerDeptId != null">owner_dept_id,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="inPublicPool != null">in_public_pool,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerType != null and customerType != ''">#{customerType},</if>
+            <if test="customerName != null and customerName != ''">#{customerName},</if>
+            <if test="certNo != null and certNo != ''">#{certNo},</if>
+            <if test="mobile != null and mobile != ''">#{mobile},</if>
+            <if test="source != null and source != ''">#{source},</if>
+            <if test="ownerUserId != null">#{ownerUserId},</if>
+            <if test="ownerDeptId != null">#{ownerDeptId},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="inPublicPool != null">#{inPublicPool},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateCustomer" parameterType="BizCustomer">
+        update biz_customer
+        <set>
+            <if test="customerType != null and customerType != ''">customer_type = #{customerType},</if>
+            <if test="customerName != null and customerName != ''">customer_name = #{customerName},</if>
+            <if test="certNo != null">cert_no = #{certNo},</if>
+            <if test="mobile != null">mobile = #{mobile},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="ownerUserId != null">owner_user_id = #{ownerUserId},</if>
+            <if test="ownerDeptId != null">owner_dept_id = #{ownerDeptId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="inPublicPool != null">in_public_pool = #{inPublicPool},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where customer_id = #{customerId}
+    </update>
+
+    <delete id="deleteCustomerById" parameterType="Long">
+        delete from biz_customer where customer_id = #{customerId}
+    </delete>
+
+    <delete id="deleteCustomerByIds" parameterType="Long">
+        delete from biz_customer where customer_id in
+        <foreach collection="array" item="customerId" open="(" separator="," close=")">
+            #{customerId}
+        </foreach>
+    </delete>
+
+    <select id="selectPublicPoolList" parameterType="BizCustomer" resultMap="BizCustomerResult">
+        <include refid="selectCustomerVo"/>
+        <where>
+            and in_public_pool = 1
+            <if test="customerName != null and customerName != ''">
+                and customer_name like concat('%', #{customerName}, '%')
+            </if>
+            <if test="mobile != null and mobile != ''">
+                and mobile like concat('%', #{mobile}, '%')
+            </if>
+        </where>
+        order by update_time desc, customer_id desc
+    </select>
+
+    <update id="claimPublicCustomer">
+        update biz_customer
+        set in_public_pool = 0,
+            owner_user_id = #{ownerUserId},
+            owner_dept_id = #{ownerDeptId},
+            status = 'NEW',
+            update_by = #{updateBy},
+            update_time = sysdate()
+        where customer_id = #{customerId}
+          and in_public_pool = 1
+    </update>
+
+    <update id="autoMoveInactiveToPublicPool">
+        update biz_customer c
+        set c.in_public_pool = 1,
+            c.status = 'PUBLIC',
+            c.update_by = #{updateBy},
+            c.update_time = sysdate()
+        where c.in_public_pool = 0
+          and c.create_time <![CDATA[ <= ]]> date_sub(sysdate(), interval #{inactiveDays} day)
+          and not exists (
+            select 1 from biz_contract bc
+            where bc.customer_id = c.customer_id
+              and bc.status in ('IN_REVIEW', 'SIGNED')
+          )
+    </update>
+
+    <insert id="insertCustomerNote" parameterType="BizCustomerNote" useGeneratedKeys="true" keyProperty="noteId">
+        insert into biz_customer_note(customer_id, note_content, create_by, create_time)
+        values(#{customerId}, #{noteContent}, #{createBy}, sysdate())
+    </insert>
+
+    <select id="selectCustomerNoteList" parameterType="Long" resultMap="BizCustomerNoteResult">
+        select note_id, customer_id, note_content, create_by, create_time
+        from biz_customer_note
+        where customer_id = #{customerId}
+        order by note_id desc
+    </select>
+
+    <insert id="insertCustomerTransfer" parameterType="BizCustomerTransfer" useGeneratedKeys="true" keyProperty="transferId">
+        insert into biz_customer_transfer(customer_id, from_user_id, to_user_id, from_dept_id, to_dept_id, reason, transfer_time, create_by, create_time)
+        values(#{customerId}, #{fromUserId}, #{toUserId}, #{fromDeptId}, #{toDeptId}, #{reason}, #{transferTime}, #{createBy}, sysdate())
+    </insert>
+
+    <select id="selectCustomerTransferList" parameterType="Long" resultMap="BizCustomerTransferResult">
+        select transfer_id, customer_id, from_user_id, to_user_id, from_dept_id, to_dept_id, reason, transfer_time, create_by, create_time
+        from biz_customer_transfer
+        where customer_id = #{customerId}
+        order by transfer_id desc
+    </select>
+
+</mapper>

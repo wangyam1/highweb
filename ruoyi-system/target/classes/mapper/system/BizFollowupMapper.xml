@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizFollowupMapper">
+
+    <resultMap id="BizFollowupResult" type="BizFollowup">
+        <id property="followupId" column="followup_id" />
+        <result property="customerId" column="customer_id" />
+        <result property="followupType" column="followup_type" />
+        <result property="content" column="content" />
+        <result property="result" column="result" />
+        <result property="nextFollowTime" column="next_follow_time" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectFollowupVo">
+        select followup_id, customer_id, followup_type, content, result, next_follow_time,
+               create_by, create_time, update_by, update_time
+        from biz_followup
+    </sql>
+
+    <select id="selectFollowupById" parameterType="Long" resultMap="BizFollowupResult">
+        <include refid="selectFollowupVo"/>
+        where followup_id = #{followupId}
+    </select>
+
+    <select id="selectFollowupList" parameterType="BizFollowup" resultMap="BizFollowupResult">
+        <include refid="selectFollowupVo"/>
+        <where>
+            <if test="customerId != null">and customer_id = #{customerId}</if>
+            <if test="followupType != null and followupType != ''">and followup_type = #{followupType}</if>
+            <if test="result != null and result != ''">and result like concat('%', #{result}, '%')</if>
+        </where>
+        order by followup_id desc
+    </select>
+
+    <insert id="insertFollowup" parameterType="BizFollowup" useGeneratedKeys="true" keyProperty="followupId">
+        insert into biz_followup
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">customer_id,</if>
+            <if test="followupType != null and followupType != ''">followup_type,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="result != null and result != ''">result,</if>
+            <if test="nextFollowTime != null">next_follow_time,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">#{customerId},</if>
+            <if test="followupType != null and followupType != ''">#{followupType},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="result != null and result != ''">#{result},</if>
+            <if test="nextFollowTime != null">#{nextFollowTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateFollowup" parameterType="BizFollowup">
+        update biz_followup
+        <set>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="followupType != null">followup_type = #{followupType},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="nextFollowTime != null">next_follow_time = #{nextFollowTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where followup_id = #{followupId}
+    </update>
+
+    <delete id="deleteFollowupById" parameterType="Long">
+        delete from biz_followup where followup_id = #{followupId}
+    </delete>
+
+    <delete id="deleteFollowupByIds" parameterType="Long">
+        delete from biz_followup where followup_id in
+        <foreach collection="array" item="followupId" open="(" separator="," close=")">
+            #{followupId}
+        </foreach>
+    </delete>
+
+</mapper>

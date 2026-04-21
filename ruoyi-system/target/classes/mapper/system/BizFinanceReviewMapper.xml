@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizFinanceReviewMapper">
+
+    <resultMap id="BizFinanceReviewResult" type="BizFinanceReview">
+        <id property="reviewId" column="review_id" />
+        <result property="contractId" column="contract_id" />
+        <result property="productName" column="product_name" />
+        <result property="bankName" column="bank_name" />
+        <result property="reviewStatus" column="review_status" />
+        <result property="approveOpinion" column="approve_opinion" />
+        <result property="approvedBy" column="approved_by" />
+        <result property="approvedTime" column="approved_time" />
+        <result property="loanAmount" column="loan_amount" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectFinanceReviewVo">
+        select review_id, contract_id, product_name, bank_name, review_status, approve_opinion,
+               approved_by, approved_time, loan_amount, create_by, create_time, update_by, update_time
+        from biz_finance_review
+    </sql>
+
+    <select id="selectFinanceReviewById" parameterType="Long" resultMap="BizFinanceReviewResult">
+        <include refid="selectFinanceReviewVo"/>
+        where review_id = #{reviewId}
+    </select>
+
+    <select id="selectFinanceReviewList" parameterType="BizFinanceReview" resultMap="BizFinanceReviewResult">
+        <include refid="selectFinanceReviewVo"/>
+        <where>
+            <if test="contractId != null">and contract_id = #{contractId}</if>
+            <if test="bankName != null and bankName != ''">and bank_name like concat('%', #{bankName}, '%')</if>
+            <if test="reviewStatus != null and reviewStatus != ''">and review_status = #{reviewStatus}</if>
+        </where>
+        order by review_id desc
+    </select>
+
+    <insert id="insertFinanceReview" parameterType="BizFinanceReview" useGeneratedKeys="true" keyProperty="reviewId">
+        insert into biz_finance_review
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractId != null">contract_id,</if>
+            <if test="productName != null and productName != ''">product_name,</if>
+            <if test="bankName != null and bankName != ''">bank_name,</if>
+            <if test="reviewStatus != null and reviewStatus != ''">review_status,</if>
+            <if test="approveOpinion != null and approveOpinion != ''">approve_opinion,</if>
+            <if test="approvedBy != null and approvedBy != ''">approved_by,</if>
+            <if test="approvedTime != null">approved_time,</if>
+            <if test="loanAmount != null">loan_amount,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractId != null">#{contractId},</if>
+            <if test="productName != null and productName != ''">#{productName},</if>
+            <if test="bankName != null and bankName != ''">#{bankName},</if>
+            <if test="reviewStatus != null and reviewStatus != ''">#{reviewStatus},</if>
+            <if test="approveOpinion != null and approveOpinion != ''">#{approveOpinion},</if>
+            <if test="approvedBy != null and approvedBy != ''">#{approvedBy},</if>
+            <if test="approvedTime != null">#{approvedTime},</if>
+            <if test="loanAmount != null">#{loanAmount},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateFinanceReview" parameterType="BizFinanceReview">
+        update biz_finance_review
+        <set>
+            <if test="contractId != null">contract_id = #{contractId},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="bankName != null">bank_name = #{bankName},</if>
+            <if test="reviewStatus != null">review_status = #{reviewStatus},</if>
+            <if test="approveOpinion != null">approve_opinion = #{approveOpinion},</if>
+            <if test="approvedBy != null">approved_by = #{approvedBy},</if>
+            <if test="approvedTime != null">approved_time = #{approvedTime},</if>
+            <if test="loanAmount != null">loan_amount = #{loanAmount},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where review_id = #{reviewId}
+    </update>
+
+    <delete id="deleteFinanceReviewById" parameterType="Long">
+        delete from biz_finance_review where review_id = #{reviewId}
+    </delete>
+
+    <delete id="deleteFinanceReviewByIds" parameterType="Long">
+        delete from biz_finance_review where review_id in
+        <foreach collection="array" item="reviewId" open="(" separator="," close=")">
+            #{reviewId}
+        </foreach>
+    </delete>
+
+</mapper>

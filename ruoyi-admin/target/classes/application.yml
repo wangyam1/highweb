@@ -1,0 +1,171 @@
+# 妞ゅ湱娲伴惄绋垮彠闁板秶鐤?
+ruoyi:
+  # 閸氬秶袨
+  name: RuoYi
+  # 閻楀牊婀?
+  version: 3.9.2
+  # 閻楀牊娼堥獮缈犲敜
+  copyrightYear: 2026
+  # 閺傚洣娆㈢捄顖氱窞 缁€杞扮伐閿?Windows闁板秶鐤咲:/ruoyi/uploadPath閿涘inux闁板秶鐤?/home/ruoyi/uploadPath閿?
+  profile: D:/ruoyi/uploadPath
+  # 閼惧嘲褰噄p閸︽澘娼冨鈧崗?
+  addressEnabled: false
+  # 妤犲矁鐦夐惍浣鸿閸?math 閺佹澘鐡х拋锛勭暬 char 鐎涙顑佹宀冪槈
+  captchaType: math
+
+# 瀵偓閸欐垹骞嗘晶鍐帳缂?
+server:
+  # 閺堝秴濮熼崳銊ф畱HTTP缁旑垰褰涢敍宀勭帛鐠併倓璐?080
+  port: 8080
+  servlet:
+    # 鎼存梻鏁ら惃鍕問闂傤喛鐭惧?
+    context-path: /
+  tomcat:
+    # tomcat閻ㄥ垊RI缂傛牜鐖?
+    uri-encoding: UTF-8
+    # 鏉╃偞甯撮弫鐗堝姬閸氬海娈戦幒鎺楁Е閺佸府绱濇妯款吇娑?00
+    accept-count: 1000
+    threads:
+      # tomcat閺堚偓婢堆呭殠缁嬪鏆熼敍宀勭帛鐠併倓璐?00
+      max: 800
+      # Tomcat閸氼垰濮╅崚婵嗩潗閸栨牜娈戠痪璺ㄢ柤閺佸府绱濇妯款吇閸?0
+      min-spare: 100
+
+# 閺冦儱绻旈柊宥囩枂
+logging:
+  level:
+    com.ruoyi: debug
+    org.springframework: warn
+
+# 閻劍鍩涢柊宥囩枂
+user:
+  password:
+    # 鐎靛棛鐖滈張鈧径褔鏁婄拠顖涱偧閺?
+    maxRetryCount: 5
+    # 鐎靛棛鐖滈柨浣哥暰閺冨爼妫块敍鍫ョ帛鐠?0閸掑棝鎸撻敍?
+    lockTime: 10
+
+# Spring闁板秶鐤?
+spring:
+  # 鐠у嫭绨穱鈩冧紖
+  messages:
+    # 閸ヤ粙妾崠鏍カ濠ф劖鏋冩禒鎯扮熅瀵?
+    basename: i18n/messages
+  profiles:
+    active: druid
+  # 閺傚洣娆㈡稉濠佺炊
+  servlet:
+    multipart:
+      # 閸楁洑閲滈弬鍥︽婢堆冪毈
+      max-file-size: 10MB
+      # 鐠佸墽鐤嗛幀璁崇瑐娴肩姷娈戦弬鍥︽婢堆冪毈
+      max-request-size: 20MB
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  # 閺堝秴濮熷Ο鈥虫健
+  devtools:
+    restart:
+      # 閻戭參鍎寸純鎻掔磻閸?
+      enabled: true
+  data:
+    # redis 闁板秶鐤?
+    redis:
+      # 閸︽澘娼?
+      host: localhost
+      # 缁旑垰褰涢敍宀勭帛鐠併倓璐?379
+      port: 6379
+      # 閺佺増宓佹惔鎾跺偍瀵?
+      database: 0
+      # 鐎靛棛鐖?
+      password:
+      # 鏉╃偞甯寸搾鍛閺冨爼妫?
+      timeout: 10s
+      lettuce:
+        pool:
+          # 鏉╃偞甯村Ч鐘辫厬閻ㄥ嫭娓剁亸蹇曗敄闂傝尪绻涢幒?
+          min-idle: 0
+          # 鏉╃偞甯村Ч鐘辫厬閻ㄥ嫭娓舵径褏鈹栭梻鑼剁箾閹?
+          max-idle: 8
+          # 鏉╃偞甯村Ч鐘垫畱閺堚偓婢堆勬殶閹诡喖绨辨潻鐐村复閺?
+          max-active: 8
+          # #鏉╃偞甯村Ч鐘虫付婢堆囨▎婵夌偟鐡戝鍛闂傝揪绱欐担璺ㄦ暏鐠愮喎鈧壈銆冪粈鐑樼梾閺堝妾洪崚璁圭礆
+          max-wait: -1ms
+
+# token闁板秶鐤?
+token:
+  # 娴犮倗澧濋懛顏勭暰娑斿鐖ｇ拠?
+  header: Authorization
+  # 娴犮倗澧濈€靛棝鎸?
+  secret: abcdefghijklmnopqrstuvwxyz
+  # 娴犮倗澧濋張澶嬫櫏閺堢噦绱欐妯款吇30閸掑棝鎸撻敍?
+  expireTime: 30
+
+# MyBatis闁板秶鐤?
+mybatis:
+  # 閹兼粎鍌ㄩ幐鍥х暰閸栧懎鍩嗛崥?
+  typeAliasesPackage: com.ruoyi.**.domain
+  # 闁板秶鐤唌apper閻ㄥ嫭澹傞幓蹇ョ礉閹垫儳鍩岄幍鈧張澶屾畱mapper.xml閺勭姴鐨犻弬鍥︽
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 閸旂姾娴囬崗銊ョ湰閻ㄥ嫰鍘ょ純顔芥瀮娴?
+  configLocation: classpath:mybatis/mybatis-config.xml
+
+# PageHelper閸掑棝銆夐幓鎺嶆
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+# Springdoc闁板秶鐤?
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  group-configs:
+    - group: 'default'
+      display-name: '濞村鐦Ο鈥虫健'
+      paths-to-match: '/**'
+      packages-to-scan: com.ruoyi.web.controller.tool
+
+# 闂冭尙娲嶉柧楣冨帳缂?
+referer:
+  # 闂冭尙娲嶉柧鎯х磻閸?
+  enabled: false
+  # 閸忎浇顔忛惃鍕厵閸氬秴鍨悰?
+  allowed-domains: localhost,127.0.0.1,ruoyi.vip,www.ruoyi.vip
+
+# 闂冨弶顒沊SS閺€璇插毊
+xss:
+  # 鏉╁洦鎶ゅ鈧崗?
+  enabled: true
+  # 閹烘帡娅庨柧鐐复閿涘牆顦挎稉顏嗘暏闁褰块崚鍡涙閿?
+  excludes: /system/notice
+  # 閸栧綊鍘ら柧鐐复
+  urlPatterns: /system/*,/monitor/*,/tool/*
+
+# business extension
+biz:
+  anonymize:
+    image-url: http://127.0.0.1:8967/anonymize-image
+    text-url: http://127.0.0.1:8967/api/v1/text/redact
+  voice:
+    # OpenAI-compatible model endpoint (DashScope)
+    openai-base-url: https://coding.dashscope.aliyuncs.com/v1
+    openai-api-key: sk-sp-e6df60be5ec24d9497d83efd303b4cb1
+    openai-model: qwen3.6-plus
+    # Local/閺勭姴鐨犵拠顓㈢叾閸氬牊鍨氶幒銉ュ經
+    tts-url: http://127.0.0.1:50103/api/custom/generate_wav
+    speaker: Sohee
+    language: Chinese
+    default-instruct: Speak naturally, warmly and clearly, with medium speaking speed
+  avatar:
+    tts-url: http://127.0.0.1:50103/api/custom/generate_wav
+    speaker: Sohee
+    language: Chinese
+    default-persona: 星愿顾问
+    default-emotion: 温柔鼓励
+    default-instruct: Use a gentle, emotional, clear, anime-style tone with medium speaking speed
+    public-base-url: http://127.0.0.1:8080
