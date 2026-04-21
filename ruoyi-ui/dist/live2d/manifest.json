@@ -1,0 +1,4 @@
+﻿{
+  "adapter": "/live2d/highweb-live2d-adapter.js",
+  "model": "/live2d/epsilon_free/Epsilon_free/runtime/Epsilon_free.model3.json"
+}

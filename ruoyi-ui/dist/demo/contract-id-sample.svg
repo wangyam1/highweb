@@ -1,0 +1,15 @@
+<svg width="1200" height="760" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1200" height="760" fill="#f5f7fa"/>
+  <rect x="70" y="40" width="1060" height="680" rx="10" ry="10" fill="#ffffff" stroke="#dcdfe6" stroke-width="2"/>
+  <text x="600" y="100" text-anchor="middle" font-size="34" font-family="Microsoft YaHei, Arial" fill="#303133">借款服务合同</text>
+  <text x="120" y="160" font-size="22" font-family="Microsoft YaHei, Arial" fill="#606266">甲方（借款人）：张三</text>
+  <text x="120" y="205" font-size="22" font-family="Microsoft YaHei, Arial" fill="#606266">身份证号：110101199003071234</text>
+  <text x="120" y="250" font-size="22" font-family="Microsoft YaHei, Arial" fill="#606266">联系电话：13800000000</text>
+  <text x="120" y="295" font-size="22" font-family="Microsoft YaHei, Arial" fill="#606266">乙方（服务方）：大富翁金融服务公司</text>
+  <text x="120" y="360" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">第一条 甲方申请贷款金额人民币 200,000 元，期限 12 个月。</text>
+  <text x="120" y="405" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">第二条 甲方应按约定支付服务费，贷款发放后补齐尾款。</text>
+  <text x="120" y="450" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">第三条 双方须遵守国家法律法规，保护客户个人隐私信息。</text>
+  <text x="120" y="540" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">签署日期：2026-04-07</text>
+  <text x="120" y="585" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">甲方签字：______________</text>
+  <text x="700" y="585" font-size="20" font-family="Microsoft YaHei, Arial" fill="#606266">乙方盖章：______________</text>
+</svg>

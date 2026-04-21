@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizFeeRecordMapper">
+
+    <resultMap id="BizFeeRecordResult" type="BizFeeRecord">
+        <id property="feeId" column="fee_id" />
+        <result property="customerId" column="customer_id" />
+        <result property="contractId" column="contract_id" />
+        <result property="feeType" column="fee_type" />
+        <result property="receivableAmount" column="receivable_amount" />
+        <result property="receivedAmount" column="received_amount" />
+        <result property="feeStatus" column="fee_status" />
+        <result property="receivedBy" column="received_by" />
+        <result property="receivedTime" column="received_time" />
+        <result property="remark" column="remark" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectFeeRecordVo">
+        select fee_id, customer_id, contract_id, fee_type, receivable_amount, received_amount,
+               fee_status, received_by, received_time, remark, create_by, create_time, update_by, update_time
+        from biz_fee_record
+    </sql>
+
+    <select id="selectFeeRecordById" parameterType="Long" resultMap="BizFeeRecordResult">
+        <include refid="selectFeeRecordVo"/>
+        where fee_id = #{feeId}
+    </select>
+
+    <select id="selectFeeRecordList" parameterType="BizFeeRecord" resultMap="BizFeeRecordResult">
+        <include refid="selectFeeRecordVo"/>
+        <where>
+            <if test="customerId != null">and customer_id = #{customerId}</if>
+            <if test="contractId != null">and contract_id = #{contractId}</if>
+            <if test="feeType != null and feeType != ''">and fee_type = #{feeType}</if>
+            <if test="feeStatus != null and feeStatus != ''">and fee_status = #{feeStatus}</if>
+        </where>
+        order by fee_id desc
+    </select>
+
+    <insert id="insertFeeRecord" parameterType="BizFeeRecord" useGeneratedKeys="true" keyProperty="feeId">
+        insert into biz_fee_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">customer_id,</if>
+            <if test="contractId != null">contract_id,</if>
+            <if test="feeType != null and feeType != ''">fee_type,</if>
+            <if test="receivableAmount != null">receivable_amount,</if>
+            <if test="receivedAmount != null">received_amount,</if>
+            <if test="feeStatus != null and feeStatus != ''">fee_status,</if>
+            <if test="receivedBy != null and receivedBy != ''">received_by,</if>
+            <if test="receivedTime != null">received_time,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">#{customerId},</if>
+            <if test="contractId != null">#{contractId},</if>
+            <if test="feeType != null and feeType != ''">#{feeType},</if>
+            <if test="receivableAmount != null">#{receivableAmount},</if>
+            <if test="receivedAmount != null">#{receivedAmount},</if>
+            <if test="feeStatus != null and feeStatus != ''">#{feeStatus},</if>
+            <if test="receivedBy != null and receivedBy != ''">#{receivedBy},</if>
+            <if test="receivedTime != null">#{receivedTime},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateFeeRecord" parameterType="BizFeeRecord">
+        update biz_fee_record
+        <set>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="contractId != null">contract_id = #{contractId},</if>
+            <if test="feeType != null">fee_type = #{feeType},</if>
+            <if test="receivableAmount != null">receivable_amount = #{receivableAmount},</if>
+            <if test="receivedAmount != null">received_amount = #{receivedAmount},</if>
+            <if test="feeStatus != null">fee_status = #{feeStatus},</if>
+            <if test="receivedBy != null">received_by = #{receivedBy},</if>
+            <if test="receivedTime != null">received_time = #{receivedTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where fee_id = #{feeId}
+    </update>
+
+    <delete id="deleteFeeRecordById" parameterType="Long">
+        delete from biz_fee_record where fee_id = #{feeId}
+    </delete>
+
+    <delete id="deleteFeeRecordByIds" parameterType="Long">
+        delete from biz_fee_record where fee_id in
+        <foreach collection="array" item="feeId" open="(" separator="," close=")">
+            #{feeId}
+        </foreach>
+    </delete>
+
+</mapper>

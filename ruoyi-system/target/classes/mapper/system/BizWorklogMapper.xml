@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BizWorklogMapper">
+
+    <resultMap id="BizWorklogResult" type="BizWorklog">
+        <id property="logId" column="log_id" />
+        <result property="workDate" column="work_date" />
+        <result property="userId" column="user_id" />
+        <result property="phoneCount" column="phone_count" />
+        <result property="validPhoneCount" column="valid_phone_count" />
+        <result property="intentCount" column="intent_count" />
+        <result property="interviewCount" column="interview_count" />
+        <result property="signCount" column="sign_count" />
+        <result property="remark" column="remark" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectWorklogVo">
+        select log_id, work_date, user_id, phone_count, valid_phone_count, intent_count,
+               interview_count, sign_count, remark, create_by, create_time, update_by, update_time
+        from biz_worklog
+    </sql>
+
+    <select id="selectWorklogById" parameterType="Long" resultMap="BizWorklogResult">
+        <include refid="selectWorklogVo"/>
+        where log_id = #{logId}
+    </select>
+
+    <select id="selectWorklogList" parameterType="BizWorklog" resultMap="BizWorklogResult">
+        <include refid="selectWorklogVo"/>
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="params.beginWorkDate != null and params.beginWorkDate != ''">and date_format(work_date, '%y%m%d') &gt;= date_format(#{params.beginWorkDate}, '%y%m%d')</if>
+            <if test="params.endWorkDate != null and params.endWorkDate != ''">and date_format(work_date, '%y%m%d') &lt;= date_format(#{params.endWorkDate}, '%y%m%d')</if>
+        </where>
+        order by log_id desc
+    </select>
+
+    <insert id="insertWorklog" parameterType="BizWorklog" useGeneratedKeys="true" keyProperty="logId">
+        insert into biz_worklog
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="workDate != null">work_date,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="phoneCount != null">phone_count,</if>
+            <if test="validPhoneCount != null">valid_phone_count,</if>
+            <if test="intentCount != null">intent_count,</if>
+            <if test="interviewCount != null">interview_count,</if>
+            <if test="signCount != null">sign_count,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="workDate != null">#{workDate},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="phoneCount != null">#{phoneCount},</if>
+            <if test="validPhoneCount != null">#{validPhoneCount},</if>
+            <if test="intentCount != null">#{intentCount},</if>
+            <if test="interviewCount != null">#{interviewCount},</if>
+            <if test="signCount != null">#{signCount},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateWorklog" parameterType="BizWorklog">
+        update biz_worklog
+        <set>
+            <if test="workDate != null">work_date = #{workDate},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="phoneCount != null">phone_count = #{phoneCount},</if>
+            <if test="validPhoneCount != null">valid_phone_count = #{validPhoneCount},</if>
+            <if test="intentCount != null">intent_count = #{intentCount},</if>
+            <if test="interviewCount != null">interview_count = #{interviewCount},</if>
+            <if test="signCount != null">sign_count = #{signCount},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where log_id = #{logId}
+    </update>
+
+    <delete id="deleteWorklogById" parameterType="Long">
+        delete from biz_worklog where log_id = #{logId}
+    </delete>
+
+    <delete id="deleteWorklogByIds" parameterType="Long">
+        delete from biz_worklog where log_id in
+        <foreach collection="array" item="logId" open="(" separator="," close=")">
+            #{logId}
+        </foreach>
+    </delete>
+
+</mapper>
